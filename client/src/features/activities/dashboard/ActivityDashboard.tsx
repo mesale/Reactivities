@@ -1,47 +1,16 @@
 import { Grid2 } from "@mui/material";
 import ActivityList from "./ActivityList";
-import ActivityDetail from "../details/ActivityDetail";
-import ActivityForm from "../form/ActivityForm";
 
-type Props = {
-    activities: Activity[];
-    selectActivity: (id: string) => void;
-    cancelSelectActivity: () => void;
-    selectedActivity?: Activity;
-    openForm: (id: string) => void;
-    closeForm: () => void;
-    editMode: boolean;
-}
 
-export default function ActivityDashboard({ 
-                        activities, 
-                        selectActivity, 
-                        cancelSelectActivity, 
-                        selectedActivity,
-                        openForm,
-                        closeForm,
-                        editMode,
-                    }: Props) {
+export default function ActivityDashboard() {
+
     return (
         <Grid2 container>
             <Grid2 size={7} sx={{ pr: 2 }}>
-                <ActivityList
-                    activities={activities}
-                    selectActivity={selectActivity}
-                />
+                <ActivityList/>
             </Grid2>
             <Grid2 size={5}>
-                {selectedActivity && !editMode &&
-                    <ActivityDetail
-                        selectedActivity={selectedActivity}
-                        cancelSelectActivity={cancelSelectActivity}
-                        openForm={openForm}
-                    />
-                }
-                {editMode && 
-                    <ActivityForm closeForm={closeForm} activity={selectedActivity} />
-                }
-                
+                Activities Filter Goes There
             </Grid2>
         </Grid2>
     )
